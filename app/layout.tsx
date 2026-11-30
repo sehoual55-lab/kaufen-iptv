@@ -1,17 +1,21 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
-import "@fontsource-variable/inter";
-import "@fontsource/sora/400.css";
-import "@fontsource/sora/500.css";
-import "@fontsource/sora/600.css";
-import "@fontsource/sora/700.css";
-import "@fontsource/sora/800.css";
+import { Inter, Sora } from "next/font/google";
 import "./globals.css";
 import { siteConfig } from "@/config/site.config";
 import { organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { WhatsAppFloat } from "@/components/whatsapp-float";
+
+// next/font self-hosts the fonts and gives them a size-matched fallback, so text does not jump when they load
+const inter = Inter({ subsets: ["latin", "latin-ext"], display: "swap", variable: "--font-inter" });
+const sora = Sora({
+  subsets: ["latin", "latin-ext"],
+  weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
+  variable: "--font-sora",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -63,7 +67,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang={siteConfig.locale.language}>
+    <html lang={siteConfig.locale.language} className={`${inter.variable} ${sora.variable}`}>
       <head>
         <script
           type="application/ld+json"
