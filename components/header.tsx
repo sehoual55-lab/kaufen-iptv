@@ -33,13 +33,14 @@ export function Header() {
       )}
     >
       <nav className="container flex h-16 items-center justify-between md:h-20">
-        <Link href="/" className="flex items-center gap-2.5" aria-label="Kaufen IPTV Startseite">
+        <Link href="/" className="flex items-center gap-2.5">
           <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gold-gradient shadow-glow">
             <Play className="h-5 w-5 translate-x-[1.5px] text-charcoal-950" fill="currentColor" strokeLinejoin="round" />
           </span>
           <span className="font-display text-xl font-bold tracking-tight text-white">
             Kaufen<span className="ml-1.5 text-gold-gradient">IPTV</span>
           </span>
+          <span className="sr-only"> Startseite</span>
         </Link>
 
         <ul className="hidden items-center gap-1 lg:flex">

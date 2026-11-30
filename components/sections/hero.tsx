@@ -1,7 +1,4 @@
-"use client";
-
 import Link from "next/link";
-import { motion } from "framer-motion";
 import { Play, Star, ShieldCheck, Zap, ArrowRight } from "lucide-react";
 import { siteConfig, buildWhatsAppLink } from "@/config/site.config";
 
@@ -15,43 +12,31 @@ export function Hero() {
 
       <div className="container relative">
         <div className="mx-auto max-w-4xl text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
+          <div
             className="flex justify-center"
           >
             <span className="eyebrow">
               <Star className="h-3.5 w-3.5 fill-gold text-gold" />
               {siteConfig.trust.rating} / 5 · {siteConfig.trust.reviewCount.toLocaleString("de-DE")} Bewertungen
             </span>
-          </motion.div>
+          </div>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.05 }}
+          <h1
             className="mt-6 font-display text-4xl font-extrabold leading-[1.1] tracking-tight text-white text-balance sm:text-6xl md:text-7xl"
           >
             IPTV kaufen –{" "}
             <span className="text-gold-gradient">Premium Streaming</span> für Deutschland
-          </motion.h1>
+          </h1>
 
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.12 }}
+          <p
             className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-slate-300 sm:text-xl"
           >
             130.000+ TV-Kanäle und 140.000+ Filme &amp; Serien in echtem 4K.
             Sofortige Lieferung, 100 % stabile Server und deutscher 24/7-Support –
             der beste IPTV Anbieter für dein Zuhause.
-          </motion.p>
+          </p>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.18 }}
+          <div
             className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row"
           >
             <Link href="/preise" className="btn-premium w-full text-base sm:w-auto">
@@ -65,12 +50,9 @@ export function Hero() {
             >
               <Play className="h-4 w-4 fill-current" /> Kostenlos beraten lassen
             </a>
-          </motion.div>
+          </div>
 
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: 0.28 }}
+          <div
             className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-slate-400"
           >
             <span className="inline-flex items-center gap-1.5">
@@ -82,14 +64,11 @@ export function Hero() {
             <span className="inline-flex items-center gap-1.5">
               <Star className="h-4 w-4 text-gold" /> Kompatibel mit allen Geräten
             </span>
-          </motion.div>
+          </div>
         </div>
 
         {/* Stats bar */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.35 }}
+        <div
           className="glass mx-auto mt-16 grid max-w-4xl grid-cols-2 gap-px overflow-hidden rounded-3xl md:grid-cols-4"
         >
           {siteConfig.heroStats.map((s) => (
@@ -102,7 +81,7 @@ export function Hero() {
               </div>
             </div>
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   );
