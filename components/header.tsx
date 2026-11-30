@@ -3,7 +3,6 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Play } from "lucide-react";
 import { mainNav } from "@/lib/navigation";
 import { buildWhatsAppLink } from "@/config/site.config";
@@ -79,15 +78,13 @@ export function Header() {
         </button>
       </nav>
 
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.25 }}
-            className="overflow-hidden border-t border-white/[0.06] bg-charcoal-950/95 backdrop-blur-xl lg:hidden"
-          >
+      <div
+        className={cn(
+          "grid transition-all duration-[250ms] lg:hidden",
+          open ? "visible grid-rows-[1fr] opacity-100" : "invisible grid-rows-[0fr] opacity-0"
+        )}
+      >
+        <div className="overflow-hidden border-t border-white/[0.06] bg-charcoal-950/95 backdrop-blur-xl">
             <ul className="container flex flex-col gap-1 py-4">
               {mainNav.map((item) => (
                 <li key={item.href}>
@@ -113,9 +110,8 @@ export function Header() {
                 </a>
               </li>
             </ul>
-          </motion.div>
-        )}
-      </AnimatePresence>
+        </div>
+      </div>
     </header>
   );
 }

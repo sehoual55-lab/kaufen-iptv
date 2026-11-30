@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
+import { Reveal } from "@/components/reveal";
 import { Check, Minus, Plus, Crown, Sparkles } from "lucide-react";
 import { plans, calcPrice, calcFullPrice, formatPrice, connectionConfig, type Plan } from "@/config/pricing.config";
 import { siteConfig, buildWhatsAppLink } from "@/config/site.config";
@@ -61,11 +61,9 @@ function PlanCard({ plan, index }: { plan: Plan; index: number }) {
   )} kaufen. Bitte um die nächsten Schritte.`;
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.5, delay: index * 0.08 }}
+    <Reveal
+      y={30}
+      delay={index * 0.08}
       className={cn(
         "relative flex flex-col rounded-3xl p-6 md:p-7",
         plan.badge && "pt-9 md:pt-10",
@@ -156,7 +154,7 @@ function PlanCard({ plan, index }: { plan: Plan; index: number }) {
       >
         Jetzt bestellen
       </a>
-    </motion.div>
+    </Reveal>
   );
 }
 

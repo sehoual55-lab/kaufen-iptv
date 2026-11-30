@@ -1,62 +1,55 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import { MessageCircle, X } from "lucide-react";
 import { buildWhatsAppLink, siteConfig } from "@/config/site.config";
 
+// The button is part of the first paint (no pop-in). The pulse and the "Fragen?" bubble only start once the
+// visitor scrolls, so nothing moves or keeps animating while the page is loading.
 export function WhatsAppFloat() {
-  const [show, setShow] = useState(false);
+  const [active, setActive] = useState(false);
   const [bubble, setBubble] = useState(false);
 
   useEffect(() => {
-    const t1 = setTimeout(() => setShow(true), 1200);
-    const t2 = setTimeout(() => setBubble(true), 3000);
+    let t: ReturnType<typeof setTimeout> | undefined;
+    const start = () => {
+      window.removeEventListener("scroll", start);
+      setActive(true);
+      t = setTimeout(() => setBubble(true), 1500);
+    };
+    window.addEventListener("scroll", start, { passive: true, once: true });
     return () => {
-      clearTimeout(t1);
-      clearTimeout(t2);
+      window.removeEventListener("scroll", start);
+      if (t) clearTimeout(t);
     };
   }, []);
 
-  if (!show) return null;
-
   return (
-    <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3">
-      <AnimatePresence>
-        {bubble && (
-          <motion.div
-            initial={{ opacity: 0, y: 10, scale: 0.9 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.9 }}
-            className="glass-strong relative max-w-[220px] rounded-2xl rounded-br-sm p-4 pr-8 text-sm text-slate-200"
+    <div className="fixed bottom-5 right-5 z-50">
+      {bubble && (
+        <div className="glass-strong absolute bottom-full right-0 mb-3 w-[220px] rounded-2xl rounded-br-sm p-4 pr-8 text-sm text-slate-200 animate-in fade-in slide-in-from-bottom-2 duration-300">
+          <button
+            onClick={() => setBubble(false)}
+            className="absolute right-2 top-2 text-slate-400 hover:text-white"
+            aria-label="Schließen"
           >
-            <button
-              onClick={() => setBubble(false)}
-              className="absolute right-2 top-2 text-slate-400 hover:text-white"
-              aria-label="Schließen"
-            >
-              <X className="h-3.5 w-3.5" />
-            </button>
-            <p className="font-medium text-white">Fragen zum IPTV kaufen?</p>
-            <p className="mt-1 text-slate-400">Schreib uns – wir antworten sofort. 🇩🇪</p>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            <X className="h-3.5 w-3.5" />
+          </button>
+          <p className="font-medium text-white">Fragen zum IPTV kaufen?</p>
+          <p className="mt-1 text-slate-400">Schreib uns – wir antworten sofort. 🇩🇪</p>
+        </div>
+      )}
 
-      <motion.a
+      <a
         href={buildWhatsAppLink()}
         target="_blank"
         rel="noopener noreferrer"
-        initial={{ scale: 0 }}
-        animate={{ scale: 1 }}
-        whileHover={{ scale: 1.08 }}
-        whileTap={{ scale: 0.95 }}
         aria-label={`WhatsApp Chat mit ${siteConfig.brand.name}`}
-        className="relative flex h-14 w-14 items-center justify-center rounded-full bg-emerald-gradient shadow-glow-emerald"
+        className="relative flex h-14 w-14 items-center justify-center rounded-full bg-emerald-gradient shadow-glow-emerald transition-transform duration-200 hover:scale-110 active:scale-95"
       >
-        <span className="absolute inset-0 animate-ping rounded-full bg-emerald/40" />
+        {active && <span className="absolute inset-0 animate-ping rounded-full bg-emerald/40" />}
         <MessageCircle className="relative h-7 w-7 text-white" fill="currentColor" />
-      </motion.a>
+      </a>
     </div>
   );
 }

@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import { Plus } from "lucide-react";
 import type { FAQ } from "@/data/faqs";
 import { cn } from "@/lib/utils";
@@ -36,20 +35,18 @@ export function FaqAccordion({ items }: { items: FAQ[] }) {
                 <Plus className="h-4 w-4" />
               </span>
             </button>
-            <AnimatePresence initial={false}>
-              {isOpen && (
-                <motion.div
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: "auto", opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.3, ease: "easeInOut" }}
-                >
-                  <p className="px-5 pb-5 text-sm leading-relaxed text-slate-400">
-                    {item.answer}
-                  </p>
-                </motion.div>
+            <div
+              className={cn(
+                "grid transition-all duration-300 ease-in-out",
+                isOpen ? "visible grid-rows-[1fr] opacity-100" : "invisible grid-rows-[0fr] opacity-0"
               )}
-            </AnimatePresence>
+            >
+              <div className="overflow-hidden">
+                <p className="px-5 pb-5 text-sm leading-relaxed text-slate-400">
+                  {item.answer}
+                </p>
+              </div>
+            </div>
           </div>
         );
       })}

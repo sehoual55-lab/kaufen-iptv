@@ -9,9 +9,10 @@ import { Footer } from "@/components/footer";
 import { WhatsAppFloat } from "@/components/whatsapp-float";
 
 // next/font self-hosts the fonts and gives them a size-matched fallback, so text does not jump when they load
-const inter = Inter({ subsets: ["latin", "latin-ext"], display: "swap", variable: "--font-inter" });
+// only the latin files (they cover ä ö ü ß); only the headline font is preloaded so the first paint is not held up
+const inter = Inter({ subsets: ["latin"], display: "swap", variable: "--font-inter", preload: false });
 const sora = Sora({
-  subsets: ["latin", "latin-ext"],
+  subsets: ["latin"],
   weight: ["400", "500", "600", "700", "800"],
   display: "swap",
   variable: "--font-sora",
@@ -79,10 +80,10 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-screen font-sans">
-        {/* WA-ORDER */}<Script src="/wa-order.js?v=9" strategy="afterInteractive" />
+        {/* WA-ORDER */}<Script src="/wa-order.js?v=9" strategy="lazyOnload" />
         <Header />
         <main>{children}</main>
-        <Script src="/kaufen-checkout.js" strategy="afterInteractive" />
+        <Script src="/kaufen-checkout.js" strategy="lazyOnload" />
         <Footer />
         <WhatsAppFloat />
       </body>
