@@ -27,9 +27,9 @@ export const siteConfig = {
     // Telefon (international, mit Ländervorwahl)
     phone: "+33 7 56 75 73 87",
     // Für Links / WhatsApp: nur Ziffern, ohne + und Leerzeichen
-    phoneRaw: "33756757387",
+    phoneRaw: "447412820613",
     // WhatsApp-Nummer (in der Regel identisch mit der Telefonnummer)
-    whatsapp: "16615413954",
+    whatsapp: "447412820613",
     email: "support@kaufen-iptv.store",
     // Standard-Nachricht, die im WhatsApp-Chat vorausgefüllt wird
     whatsappDefaultMessage:

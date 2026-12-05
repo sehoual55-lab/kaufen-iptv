@@ -10,7 +10,7 @@
 
   var CONFIG = {
     ENDPOINT: "https://script.google.com/macros/s/AKfycbzvoEBKDbLcXCxXGbGNX88wh3S7tFo8GcYScuqTegGU_om63tu5JIQTeTeBe-AVxcK58Q/exec",
-    WHATSAPP: "16615413954",
+    WHATSAPP: "447412820613",
     CURRENCY: "$",
     EXTRA_FACTOR: 0.85,   // each extra connection costs 85% of base (15% discount)
     CONN_MIN: 1, CONN_MAX: 5,
@@ -187,7 +187,7 @@
       '<div class="fs-ok" data-ok>'+
         '<div class="fs-check"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="'+LIME+'" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>'+
         '<h3>'+T.okTitle+'</h3><p>'+T.okBody+'</p>'+
-        '<a class="fs-wa" data-wa href="https://wa.me/16615413954" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.6-.6-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 .9-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5.2.5.7 1.8.8 1.9.1.1.1.3 0 .5s-.2.3-.3.5-.3.4-.1.7c.2.3.9 1.4 1.9 2.3 1.3 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1.2-.2.8-.9 1-1.2.2-.3.4-.2.7-.1.3.1 1.7.8 2 1 .3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>'+T.wa+'</a>'+
+        '<a class="fs-wa" data-wa href="https://wa.me/447412820613" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.6-.6-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 .9-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5.2.5.7 1.8.8 1.9.1.1.1.3 0 .5s-.2.3-.3.5-.3.4-.1.7c.2.3.9 1.4 1.9 2.3 1.3 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1.2-.2.8-.9 1-1.2.2-.3.4-.2.7-.1.3.1 1.7.8 2 1 .3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>'+T.wa+'</a>'+
         '<button class="fs-again" data-again>'+T.again+'</button>'+
       '</div>';
     overlay.appendChild(modal); document.body.appendChild(overlay);
