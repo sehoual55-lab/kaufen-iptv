@@ -25,7 +25,7 @@ export const siteConfig = {
   // ── Kontakt ─────────────────────────────────────────────────────────────
   contact: {
     // Telefon (international, mit Ländervorwahl)
-    phone: "+33 7 56 75 73 87",
+    phone: "+44 7412 820613",
     // Für Links / WhatsApp: nur Ziffern, ohne + und Leerzeichen
     phoneRaw: "447412820613",
     // WhatsApp-Nummer (in der Regel identisch mit der Telefonnummer)
