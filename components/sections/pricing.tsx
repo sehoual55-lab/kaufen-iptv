@@ -140,9 +140,7 @@ function PlanCard({ plan, index }: { plan: Plan; index: number }) {
       </ul>
 
       <a
-        href={buildWhatsAppLink(orderMessage)}
-        target="_blank"
-        rel="noopener noreferrer"
+        href={`/checkout/index.html?pack=${encodeURIComponent(plan.name)}&n=${connections}`}
         className={cn(
           "mt-auto flex w-full items-center justify-center rounded-full px-6 py-3.5 font-semibold transition-all duration-300 hover:-translate-y-0.5",
           plan.highlight
