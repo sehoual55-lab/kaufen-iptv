@@ -112,7 +112,7 @@ function PlanCard({ plan, index }: { plan: Plan; index: number }) {
               {formatPrice(fullPrice, siteConfig.locale.currencySymbol)}
             </span>
             <span className="inline-flex items-center gap-1 rounded-full bg-emerald/10 px-2.5 py-0.5 text-xs font-medium text-emerald">
-              −15 % · sparst {formatPrice(savings, siteConfig.locale.currencySymbol)}
+              −10 % · sparst {formatPrice(savings, siteConfig.locale.currencySymbol)}
             </span>
           </>
         )}
@@ -121,7 +121,7 @@ function PlanCard({ plan, index }: { plan: Plan; index: number }) {
       <div className="mb-5">
         <ConnectionSelector value={connections} onChange={setConnections} />
         <p className="mt-2 text-center text-xs text-slate-500">
-          Erste Verbindung zum Normalpreis · jede weitere <span className="text-emerald">15 % günstiger</span>
+          Erste Verbindung zum Normalpreis · jede weitere <span className="text-emerald">10 % günstiger</span>
         </p>
       </div>
 

@@ -42,7 +42,7 @@ export default function IptvKaufenPage() {
           heading: "So einfach kannst du IPTV kaufen",
           paragraphs: [
             "Der Kauf ist in wenigen Minuten erledigt: Wähle dein Paket, lege die Anzahl der gleichzeitigen Verbindungen mit dem + / − Regler fest und schließe die Bestellung sicher über WhatsApp ab. Anschließend erhältst du deine Zugangsdaten samt iptv m3u deutsch Link – meist innerhalb weniger Minuten.",
-            "Ob Einsteiger mit dem 12-Monats-Paket oder Vielseher mit dem Exclusive-Abo über 24 Monate: Für jeden Bedarf gibt es das passende Angebot.",
+            "Ob Einsteiger mit dem 12-Monats-Paket oder Vielseher mit dem Exklusiv-Abo über 24 Monate: Für jeden Bedarf gibt es das passende Angebot.",
           ],
         },
         {

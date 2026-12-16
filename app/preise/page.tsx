@@ -12,9 +12,9 @@ import { plans } from "@/config/pricing.config";
 import { siteConfig } from "@/config/site.config";
 
 export const metadata: Metadata = buildMetadata({
-  title: "IPTV kaufen – Preise & Pakete | Ab $39.99",
+  title: "IPTV kaufen – Preise & Pakete | Ab 39,99 €",
   description:
-    "IPTV kaufen ab $39.99: Bronze, Gold, Platinum & Exclusive. 25.000–130.000+ Kanäle, 4K-Qualität, sofortige Lieferung. Wähle deine Verbindungen mit dem + / − Regler.",
+    "IPTV kaufen ab 39,99 €: Bronze, Gold, Platin & Exklusiv. 25.000–130.000+ Kanäle, 4K-Qualität, sofortige Lieferung. Wähle deine Verbindungen mit dem + / − Regler.",
   path: "/preise",
 });
 

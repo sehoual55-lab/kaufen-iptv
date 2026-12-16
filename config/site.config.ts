@@ -41,8 +41,8 @@ export const siteConfig = {
     language: "de",
     country: "DE",
     countryName: "Deutschland",
-    currency: "USD", // Preise werden in USD ausgewiesen (wie im Original)
-    currencySymbol: "$",
+    currency: "EUR", // Preise in Euro (2026-12-16: agence-iptv.store Pakete)
+    currencySymbol: "€",
     ogLocale: "de_DE",
   },
 

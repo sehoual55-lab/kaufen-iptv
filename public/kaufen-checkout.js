@@ -11,8 +11,8 @@
   var CONFIG = {
     ENDPOINT: "https://script.google.com/macros/s/AKfycbzvoEBKDbLcXCxXGbGNX88wh3S7tFo8GcYScuqTegGU_om63tu5JIQTeTeBe-AVxcK58Q/exec",
     WHATSAPP: "447412820613",
-    CURRENCY: "$",
-    EXTRA_FACTOR: 0.85,   // each extra connection costs 85% of base (15% discount)
+    CURRENCY: "€",
+    EXTRA_FACTOR: 0.9,   // each extra connection costs 90% of base (10% discount)
     CONN_MIN: 1, CONN_MAX: 5,
     PLANS: {
       bronze:    { name:"Bronze",    months:12, bonusMonths:0, price:39.99 },
