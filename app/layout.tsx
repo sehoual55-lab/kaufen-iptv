@@ -81,7 +81,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-screen font-sans">
         <script src="/wa-lang.js" defer />
-        {/* WA-ORDER */}<Script src="/wa-order.js?v=9n" strategy="lazyOnload" />
+        {/* WA-ORDER */}<Script src="/wa-order.js?v=9nt" strategy="lazyOnload" />
         <Header />
         <main>{children}</main>
         <Script src="/kaufen-checkout.js" strategy="lazyOnload" />
