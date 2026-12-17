@@ -26,9 +26,9 @@ Domain, Telefonnummer, WhatsApp, E-Mail, SEO-Keywords, Land, Sprache, Hero-Stati
 
 ```ts
 contact: {
-  phone: "+44 7412 820613",
-  phoneRaw: "447412820613",   // nur Ziffern
-  whatsapp: "447412820613",
+  phone: "+44 7412 836986",
+  phoneRaw: "447412836986",   // nur Ziffern
+  whatsapp: "447412836986",
 }
 ```
 
