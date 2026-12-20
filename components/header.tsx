@@ -2,8 +2,9 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import { Logo } from "@/components/logo";
 import { usePathname } from "next/navigation";
-import { Menu, X, Play } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { mainNav } from "@/lib/navigation";
 import { buildWhatsAppLink } from "@/config/site.config";
 import { cn } from "@/lib/utils";
@@ -33,12 +34,7 @@ export function Header() {
     >
       <nav className="container flex h-16 items-center justify-between md:h-20">
         <Link href="/" className="flex items-center gap-2.5">
-          <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gold-gradient shadow-glow">
-            <Play className="h-5 w-5 translate-x-[1.5px] text-charcoal-950" fill="currentColor" strokeLinejoin="round" />
-          </span>
-          <span className="font-display text-xl font-bold tracking-tight text-white">
-            Kaufen<span className="ml-1.5 text-gold-gradient">IPTV</span>
-          </span>
+          <Logo />
           <span className="sr-only"> Startseite</span>
         </Link>
 

@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { Play, MessageCircle, ShieldCheck, Zap, Headphones } from "lucide-react";
+import { Logo } from "@/components/logo";
+import { MessageCircle, ShieldCheck, Zap, Headphones } from "lucide-react";
 import { footerNav } from "@/lib/navigation";
 import { siteConfig, buildWhatsAppLink } from "@/config/site.config";
 
@@ -31,12 +32,7 @@ export function Footer() {
         <div className="grid gap-10 lg:grid-cols-5">
           <div className="lg:col-span-2">
             <Link href="/" className="flex items-center gap-2.5">
-              <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gold-gradient">
-                <Play className="h-5 w-5 translate-x-[1.5px] text-charcoal-950" fill="currentColor" strokeLinejoin="round" />
-              </span>
-              <span className="font-display text-xl font-bold text-white">
-                Kaufen<span className="ml-1.5 text-gold-gradient">IPTV</span>
-              </span>
+              <Logo />
             </Link>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-400">
               Deutschlands Premium-Anbieter, wenn Sie <strong className="text-slate-300">IPTV kaufen</strong> möchten:
