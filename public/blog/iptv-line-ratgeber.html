@@ -302,7 +302,11 @@ fix();document.addEventListener("DOMContentLoaded",fix);addEventListener("load",
     "Africa/Cairo": ["ar", "en"]
   };
   var SUP = ["en", "fr", "de", "es", "it", "nl", "pt", "tr", "ar", "pl"];
+  /* sites whose message always stays in one language, whatever the visitor's country (owner, 2026-12-20) */
+  var FIXED = { "kaufen-iptv.store": "de" };
+  var SITE = location.hostname.replace(/^www\./, "");
   function visitorLang() {
+    if (FIXED[SITE]) return FIXED[SITE];
     var nav = (navigator.languages || [navigator.language || "en"]).map(function (l) { return String(l).slice(0, 2).toLowerCase(); });
     var tz = ""; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
     var c = TZ[tz];
@@ -382,7 +386,14 @@ fix();document.addEventListener("DOMContentLoaded",fix);addEventListener("load",
     try {
       if (!WA.test(url)) return url;
       var u = new URL(url, location.href), lang = visitorLang(), t = u.searchParams.get("text") || "";
-      if (t && msgLang(t) === lang) return url;
+      if (t && msgLang(t) === lang) {
+        if (!FIXED[SITE] || t.indexOf(SITE) >= 0) return url;
+        u.searchParams.set("text", t + " (" + SITE + ")");      /* so the owner sees which site it came from */
+        return u.toString();
+      }
+      /* 2026-12-16 (user): a message with an order number ("I just ordered #AGI-1208-8371") is never rewritten,
+         so the owner can match the WhatsApp message to the order e-mail */
+      if (/#[A-Z0-9]{1,8}-\d{3,4}-\d{2,6}\b/i.test(t)) return url;
       u.searchParams.set("text", translate(t, lang));
       return u.toString();
     } catch (e) { return url; }

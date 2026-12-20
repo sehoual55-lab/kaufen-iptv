@@ -33,11 +33,11 @@ export default function HomePage() {
       />
 
       <Hero />
+      <Pricing />
       <ContentShowcase />
       <Features />
       <Steps />
       <Devices />
-      <Pricing />
       <Testimonials />
 
       <section className="section">
